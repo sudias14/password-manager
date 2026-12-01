@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: password-manager-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: password-manager-frontend
+  template:
+    metadata:
+      labels:
+        app: password-manager-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: sudias/password-manager-frontend:v3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80

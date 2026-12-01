@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: password-manager-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: password-manager-backend
+  template:
+    metadata:
+      labels:
+        app: password-manager-backend
+    spec:
+      containers:
+        - name: backend
+          image: sudias/password-manager-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: password-manager-secret
